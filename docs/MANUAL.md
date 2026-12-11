@@ -1,10 +1,12 @@
 # ID Badge Designer: User Manual
 
-A single-file, browser-based tool for designing and printing photo ID and access badges. No install, no account, no internet required after the page loads. Everything runs locally in your browser and nothing you type or upload ever leaves your machine.
+**v4, desktop edition**
+
+This manual walks through the Badge Designer the way you will actually use it: on a computer, start to finish, from a blank card to a printed badge you can clip to a lanyard. Every screenshot is from the live tool, and the numbered arrows on each image match the numbered list under it.
 
 **Live tool:** https://redteam.vip/id-badge-designer/
 
-![The ID Badge Designer interface: design controls on the left, a live true-size badge preview on the right.](images/interface.png)
+> **About the screenshots.** Everything shown is demo content. "John Smith / Software Engineer / EMP-004521" is invented and the photo is a placeholder. Design only badges you are authorized to make.
 
 > **Authorized use only.** This tool is built for physical security professionals doing authorized red team assessments, penetration tests, and security research under a signed scope of work, and for training, props, and demonstrations. Impersonating a real company, agency, or person to gain access you are not authorized to have is a crime in most places. Only make badges for organizations and engagements you have written permission to test. You are responsible for how you use it.
 
@@ -12,46 +14,41 @@ A single-file, browser-based tool for designing and printing photo ID and access
 
 ## Contents
 
-- [The point: a real badge for under $5](#the-point-a-real-badge-for-under-5)
-  - [Cost compared to a badge printer](#cost-compared-to-a-badge-printer)
+- [1. Before you start](#1-before-you-start)
   - [What you need](#what-you-need)
-- [Quick start](#quick-start)
-- [Printing at true size (read this first)](#printing-at-true-size-read-this-first)
-  - [Why scale is everything](#why-scale-is-everything)
-  - [Print Badge button vs Download](#print-badge-button-vs-download)
-  - [Browser print settings](#browser-print-settings)
-  - [Export calibration: dialing in true size](#export-calibration-dialing-in-true-size)
-  - [Printing one badge vs a full sheet of nine](#printing-one-badge-vs-a-full-sheet-of-nine)
-- [Assembly: sticker to PVC card](#assembly-sticker-to-pvc-card)
-- [Designing a badge](#designing-a-badge)
-  - [Templates](#templates)
-  - [Slots: designing one to nine badges](#slots-designing-one-to-nine-badges)
-  - [Badge font](#badge-font)
-  - [Colors, brand, and worn look](#colors-brand-and-worn-look)
-  - [Orientation and grid](#orientation-and-grid)
-  - [Uploads: custom design, logo, headshot](#uploads-custom-design-logo-headshot)
-  - [Adding images and logos](#adding-images-and-logos)
-  - [Adding text](#adding-text)
-  - [Barcodes, QR codes, IC chips, and borders](#barcodes-qr-codes-ic-chips-and-borders)
-- [Saving your work](#saving-your-work)
-- [Working offline](#working-offline)
-- [Privacy and security](#privacy-and-security)
-- [Troubleshooting](#troubleshooting)
+  - [The cost case](#the-cost-case)
+- [2. The workspace](#2-the-workspace)
+- [3. Design the badge](#3-design-the-badge)
+  - [Templates, colors, and look](#templates-colors-and-look)
+  - [Font, orientation, and grid](#font-orientation-and-grid)
+- [4. Add photos, logos, and artwork](#4-add-photos-logos-and-artwork)
+- [5. Add text and access-card elements](#5-add-text-and-access-card-elements)
+- [6. Print a team: the nine slots](#6-print-a-team-the-nine-slots)
+- [7. Print at true size](#7-print-at-true-size)
+  - [The print reminder](#the-print-reminder)
+  - [Export calibration](#export-calibration)
+  - [One badge or a full sheet](#one-badge-or-a-full-sheet)
+- [8. Assemble: sticker to PVC card](#8-assemble-sticker-to-pvc-card)
+- [9. Save your work](#9-save-your-work)
+- [10. Work offline](#10-work-offline)
+- [11. Privacy and security](#11-privacy-and-security)
+- [12. Troubleshooting](#12-troubleshooting)
 
 ---
 
-## The point: a real badge for under $5
+## 1. Before you start
 
-A commercial PVC card printer runs $800 and up, before you buy ribbons, blank cards, and cleaning kits. For most assessments you do not need one. You need a badge that looks right at arm's length and survives a glance from a guard or an employee holding a door.
+A commercial PVC card printer runs $800 and up, before ribbons, blank cards, and cleaning kits. For most assessments you do not need one. You need a badge that looks right at arm's length and survives a glance from a guard or an employee holding a door. This tool prints that badge for the cost of a sheet of label paper and a blank card.
 
-This tool lets you print that badge for the cost of a sheet of label paper and a blank card:
+### What you need
 
-- **Full-sheet label (sticker) paper:** roughly $0.30 to $0.60 per sheet, and one sheet prints up to nine badges.
-- **Blank PVC CR80 card:** roughly $0.10 to $0.25 each in bulk.
+- A laptop or desktop with a modern browser (Chrome, Edge, Firefox, or Safari).
+- Any color inkjet or laser printer.
+- **Full-sheet label paper**, also sold as full-sheet sticker paper or shipping-label paper. Matte or glossy both work; glossy reads more like a plastic card.
+- **Blank PVC CR80 cards**, the standard credit-card size (2.125 by 3.370 inches). Sold in packs of 100 for a few dollars.
+- Optional: a slot punch for a lanyard hole, a corner rounder, and a laminator or self-laminating pouch for a tougher finish.
 
-You design the badge here, print it at true CR80 size onto label paper, cut it out, and stick it to a blank PVC card. Total cost per badge lands under $5, usually well under, with gear you already own.
-
-### Cost compared to a badge printer
+### The cost case
 
 | | Badge printer route | This tool |
 | --- | --- | --- |
@@ -63,205 +60,173 @@ You design the badge here, print it at true CR80 size onto label paper, cut it o
 
 The trade-off is that a sticker-on-PVC badge is not a true dye-sublimation card. Up close, under good light, a trained eye can tell. For most access scenarios, where the badge is seen briefly and from a distance, it does the job.
 
-### What you need
+---
 
-- A laptop or desktop with a modern browser (Chrome, Edge, Firefox, or Safari).
-- Any color inkjet or laser printer.
-- **Full-sheet label paper**, also sold as full-sheet sticker paper or shipping-label paper. Matte or glossy both work; glossy reads more like a plastic card.
-- **Blank PVC CR80 cards**, the standard credit-card size (2.125 by 3.370 inches). Sold in packs of 100 for a few dollars.
-- Optional: a slot punch (for a lanyard hole), a corner rounder, and a laminator or self-laminating pouch for a tougher finish.
+## 2. The workspace
+
+When you open the tool you get a control panel on the left and a live, true-size preview of the badge on the right. Everything you change on the left updates the preview instantly.
+
+![The Badge Designer workspace, with the control panel on the left and the live preview on the right](images/01-workspace.png)
+
+1. **Toolbar.** Undo, redo, and save or load a named preset.
+2. **Slots.** Nine independent badge designs. The highlighted one is the badge you are editing.
+3. **Template.** The starting layout for the current badge.
+4. **Design controls.** Colors, fonts, uploads, text, and access-card elements, covered in the next sections.
+5. **Live preview.** The badge at true CR80 size. This is exactly what prints.
+6. **Print and download.** Send the badge to your printer or save it as a PNG.
 
 ---
 
-## Quick start
+## 3. Design the badge
 
-1. Open the tool at https://redteam.vip/id-badge-designer/.
-2. Pick a **Template** from the dropdown (start with Corporate Standard or one of the field-service presets).
-3. Fill in the name, title, ID number, and dates, and upload a headshot and a company logo if you have them.
-4. Click **🖨 Print Badge**. In the print dialog set **Scale to 100%** and **Margins to None**, on **Letter** paper. (More on this below. It matters.)
-5. Load your label paper, print, cut out the badge, and stick it to a blank PVC card.
+### Templates, colors, and look
 
-That is the whole loop. The rest of this manual makes each step better.
+Start from a template, then adjust the colors and finish to match your target.
 
----
+![Template, color, font, orientation, and look controls](images/02-design.png)
 
-## Printing at true size (read this first)
+1. **Template.** Loads a complete starting layout. Families cover corporate, security and access, field service, medical, education, and events. Switching templates resets the current slot's layout, so choose before you fine-tune.
+2. **Custom accent.** The badge's accent color: header bands, rails, and stripes.
+3. **Background.** The card background color.
+4. **Override brand colors with Accent.** Forces your accent color over a template's built-in brand palette.
+5. **Worn / Aged look.** Adds subtle wear so a fresh print does not look suspiciously pristine.
+6. **Badge font.** Sets the typeface across the whole badge. Twelve common ID fonts plus a system default, all built in so they render the same offline.
+7. **Orientation.** Switches the card between vertical (portrait) and horizontal (landscape).
+8. **Snap to grid.** Keeps elements aligned as you drag them. A smaller value gives finer control.
 
-This is the one step people get wrong, so it comes before the design features. If the badge prints even slightly scaled, it will not match a real CR80 card and the whole thing falls apart.
+### Font, orientation, and grid
 
-![The "Before you print" reminder: Scale 100%, Margins None, Paper Letter.](images/print-tip.png)
-
-### Why scale is everything
-
-A real ID badge is a CR80 card: **2.125 inches wide by 3.370 inches tall**. Access-card slots, lanyard clips, badge holders, and the muscle memory of every person who handles badges all assume that exact size. If your print comes out at 94% or 103% because the printer "fit it to the page," it will sit wrong in a holder and look off next to a genuine card.
-
-The tool renders the badge at true CR80 size. Your job is to stop the printer from resizing it.
-
-### Print Badge button vs Download
-
-There are two ways out of the tool, and they serve different needs:
-
-![The export controls: Print Badge, Download (1 Badge), Download (All 9), and the true-size reminder.](images/print-panel.png)
-
-- **🖨 Print Badge** opens a print window that is locked to Letter paper with zero margins and the badge at 100%. This is the fastest correct path. Use it unless you have a reason not to.
-- **Download** saves a PNG of the full Letter sheet with the badge placed at true size. Use this when you want to print later, print from another machine, or keep a file. When you print the PNG, you still have to set 100% scale and no margins yourself.
-
-Both routes also show a short reminder before they run: **Scale 100%, Margins None, Paper Letter.** You can tick "do not show this again" once you have it memorized.
-
-### Browser print settings
-
-In the print dialog, set these three things every time:
-
-- **Scale: 100%** (not "Fit to page," not "Shrink to fit"). This is the critical one.
-- **Margins: None** (or Minimum if your printer refuses None).
-- **Paper size: Letter** (8.5 by 11 inches).
-
-If your printer forces a small margin and clips the edge, nudge margins to Minimum and the badge will still print at the correct size, just with a little more white space around it.
-
-### Export calibration: dialing in true size
-
-Printers vary. Some lay down ink very slightly larger or smaller than the file says. The tool has an **Export calibration %** setting (default 102%) to correct for this on your specific printer.
-
-To calibrate once:
-
-1. Print a badge at the default calibration.
-2. Lay it on top of a real CR80 card, or measure it with a ruler. It should be 2.125 by 3.370 inches.
-3. If it printed a hair large, lower the calibration a point or two. If it printed small, raise it. Reprint and check.
-
-Once you find the number that matches a real card on your printer, leave it there. You only do this once per printer.
-
-### Printing one badge vs a full sheet of nine
-
-- **Download Badge** (single) places one badge on the sheet.
-- **Download All 9** places whatever you have designed across slots 1 through 9 onto one sheet, each at true size, with crop marks. Empty slots are left blank.
-
-This is how you print a whole team at once: design each person in their own slot, then print the sheet one time. Each badge comes out as its own design, so five different people print as five different badges, not five copies of one.
+These three (items 6, 7, and 8 above) shape the overall layout. Most badge text is a clean sans-serif, so match the font to the organization you are modeling, keep the orientation vertical unless the real badge is landscape, and leave snapping on while you place elements.
 
 ---
 
-## Assembly: sticker to PVC card
+## 4. Add photos, logos, and artwork
+
+Everything you upload is processed in your browser and never sent anywhere.
+
+![Upload rows, quick field buttons, add-image, and image adjustment controls](images/03-images.png)
+
+1. **Upload rows.** File pickers for a full **Custom Design** (a badge you made elsewhere), a **Company Logo**, and a **Headshot Photo**. The checkbox next to the headshot toggles it on and off.
+2. **Quick field buttons.** Jump straight to replacing the headshot, background, or logo.
+3. **Add Image / Logo.** Drops in an extra image you can position freely, for a seal, watermark, or a second logo.
+4. **Selected-image tools.** With an image selected, set its shape (square, rounded, circle), corner radius, flip it horizontally or vertically, and rotate it.
+
+Upload high-resolution images. Small images stretched to fill a space look soft when printed.
+
+---
+
+## 5. Add text and access-card elements
+
+These are the pieces that make a badge read as a real access card. They are visual elements: they make the badge look the part, they do not program a working credential.
+
+![Add Text and the access-card element buttons](images/04-elements.png)
+
+1. **Add Text.** Drops a new text element onto the badge. Click it to edit the words, then position it. Use it for a department line, a clearance level, or anything a template does not cover.
+2. **Slot.** Adds a lanyard slot graphic.
+3. **Barcode.** Adds a 1D barcode.
+4. **QR Code.** Adds a QR code, generated locally in the tool.
+5. **IC Chip.** Adds a smart-card chip graphic, the gold contact pad seen on many access cards.
+6. **Border.** Adds a card border.
+
+---
+
+## 6. Print a team: the nine slots
+
+Each slot holds its own independent badge. This is how you lay out a whole team and print them on a single sheet.
+
+![The nine slots and the Duplicate, Clear Slot, and Clear All buttons](images/05-slots.png)
+
+1. **Slot strip (1 to 9).** Click a slot to switch to it. The one with the outline is the badge you are editing.
+2. **Duplicate.** Copies the current slot into the next empty one, handy for a team that shares a layout but differs by name and photo.
+3. **Clear Slot.** Empties the active slot.
+4. **Clear All.** Empties every slot.
+
+Design each person in a separate slot, then use **Download (All 9)** to print the whole set on one sheet. Each slot prints its own design, so five different people come out as five different badges, not five copies of one. Empty slots print blank.
+
+---
+
+## 7. Print at true size
+
+This is the step people get wrong. A real ID badge is a CR80 card, **2.125 inches wide by 3.370 inches tall**. Access-card slots, lanyard clips, and badge holders all assume that exact size, so if the print comes out scaled it will sit wrong in a holder and look off next to a genuine card. The tool renders the badge at true size; your job is to stop the printer from resizing it.
+
+![The print, download, save, and advanced controls](images/06-print.png)
+
+1. **Print Badge.** Opens a print window locked to Letter paper, zero margins, and the badge at 100%. The fastest correct path.
+2. **Download (1 Badge).** Saves a PNG of the sheet with one badge at true size, to print later or from another machine.
+3. **Download (All 9).** Saves the full nine-slot sheet as a PNG.
+4. **True-size reminder.** A standing note of the three settings that keep the print at the right size.
+5. **Save State.** Saves all nine slots to a .json file.
+6. **Load State.** Reloads a saved .json file.
+7. **Advanced.** Opens the export-calibration setting (below).
+
+### The print reminder
+
+When you print or download, a short reminder appears. Match these three settings every time and the badge prints at the right size.
+
+![The before-you-print reminder](images/07-print-reminder.png)
+
+1. **Scale: 100%.** Not "Fit to page" or "Shrink to fit." This is the critical one.
+2. **Margins: None.** If your printer refuses None, use Minimum; the badge keeps its size, you just get a little more white border to trim.
+3. **Paper: Letter** (8.5 by 11 inches).
+4. **Export calibration.** If the print still measures off, adjust this under Advanced.
+
+### Export calibration
+
+Printers vary. Some lay down ink slightly larger or smaller than the file says. The **Export calibration %** setting (default 102%) corrects for this on your specific printer. Calibrate once: print a badge, lay it on a real CR80 card or measure it, then nudge the calibration down a point or two if it printed large, or up if it printed small. Once it matches a real card, leave it there.
+
+### One badge or a full sheet
+
+**Download (1 Badge)** places one badge on the sheet. **Download (All 9)** places whatever you designed across all nine slots, each at true size, with crop marks. Use the nine-up sheet to print a whole team in one pass.
+
+---
+
+## 8. Assemble: sticker to PVC card
 
 1. Print the badge at true size onto full-sheet label paper.
 2. Cut it out just inside the crop marks. A paper trimmer gives cleaner edges than scissors.
-3. Peel the label backing and line the top-left corner up with the corner of a blank PVC card. Lay it down slowly from one edge to the other so you do not trap air bubbles.
+3. Peel the backing and line the top-left corner up with the corner of a blank PVC card. Lay it down slowly from one edge to the other so you do not trap air bubbles.
 4. Press it flat, working from the center out. A credit card or a bone folder helps seat it.
-5. Optional: round the corners with a corner punch, add a lanyard hole with a slot punch, and run it through a laminator or a self-laminating pouch for a tougher, shinier finish that reads more like a real card.
+5. Optional: round the corners, add a lanyard hole with a slot punch, and run it through a laminator or a self-laminating pouch for a tougher, shinier finish that reads more like a real card.
 
-If your badge is double-sided, print the back on a second label and apply it to the other face, lining up the edges before pressing.
-
----
-
-## Designing a badge
-
-![A finished badge in the preview: accent header, photo area, name, title, ID number, and dates.](images/badge.png)
-
-### Templates
-
-The **Template** dropdown loads a complete starting layout. There are families for corporate, security and access, field service (telecom, security systems, IT, facilities), medical, education, and events, plus plain layouts with accent bands and stripes. Pick the one closest to your target, then edit from there. Switching templates resets the current slot's layout, so choose before you fine-tune.
-
-### Slots: designing one to nine badges
-
-Across the top are **nine slots**. Each slot holds its own independent badge design. Click a slot to switch to it; the one with the outline is the active slot you are editing.
-
-![The nine slots: slot 1 holds a finished badge, slots 2 through 9 are empty and ready for more designs.](images/slots.png)
-
-- **Duplicate** copies the current slot into the next open one, handy for a team that shares a layout but differs by name and photo.
-- **Clear Slot** empties the active slot.
-- **Clear All** empties every slot.
-
-Design each person in their own slot, then use **Download All 9** to print the whole set on one sheet.
-
-### Badge font
-
-The **Badge font (sets all text)** dropdown changes the typeface across the whole badge at once. The list covers twelve common corporate and ID fonts (DM Sans, Roboto, Open Sans, Lato, Montserrat, Poppins, Nunito, Raleway, Source Sans, PT Sans, Oswald, Merriweather) plus a System default. All of them are built into the tool, so they render the same whether or not you have internet. Match the font to the organization you are modeling; most badge text is a clean sans-serif.
-
-### Colors, brand, and worn look
-
-- **Custom accent** sets the badge's accent color (header bands, rails, stripes).
-- **Background** sets the card background.
-- **Override brand colors with Accent** forces your accent color over a template's built-in brand palette.
-- **Worn / Aged look** adds subtle wear so a brand-new print does not look suspiciously pristine. Useful when the story is that the badge has been clipped to a lanyard for a year.
-
-### Orientation and grid
-
-- **Orientation** switches the card between Vertical (portrait) and Horizontal (landscape).
-- **Snap to grid** keeps elements aligned as you drag them. A smaller grid value gives finer control; a larger one keeps things tidy.
-
-### Uploads: custom design, logo, headshot
-
-Three upload slots feed the badge:
-
-- **Custom Design** drops in a full badge artwork you made elsewhere, if you want to use the tool only for sizing and printing.
-- **Company Logo** places a logo, which you can then move and resize.
-- **Headshot Photo** adds the ID photo. Toggle it on and off with the checkbox next to the slot.
-
-Everything you upload is processed in your browser and never uploaded anywhere.
-
-### Adding images and logos
-
-**Add Image / Logo** places an image you can position freely. With an element selected, the controls let you set its **Shape** (rounded or square), corner **Radius**, **Flip** horizontally or vertically, and **Rotate** by degrees. Use this for seals, watermarks, or a second logo.
-
-### Adding text
-
-**Add Text** drops a new text element onto the badge. Click it to edit the words, then position it. Combine text elements for things a template does not cover: a department line, a clearance level, a barcode caption.
-
-### Barcodes, QR codes, IC chips, and borders
-
-Along the bottom are the pieces that make a badge read as an access card:
-
-- **Barcode** adds a 1D barcode.
-- **QR Code** adds a QR code, generated locally in the tool.
-- **IC Chip** adds a smart-card chip graphic, the gold contact pad seen on many access cards.
-- **Slot** adds a lanyard slot graphic.
-- **Border** adds a card border.
-
-These are visual elements. They make the badge look the part; they do not program a working access credential.
+For a double-sided badge, print the back on a second label and apply it to the other face, lining up the edges before pressing.
 
 ---
 
-## Saving your work
+## 9. Save your work
 
-- **Save** stores your current design so you can come back to it.
-- **Presets** loads saved starting points.
-- **Undo** and **Redo** step through your recent changes.
+- **Save** and **Presets** (in the toolbar) store a design and reload it later as a named starting point.
+- **Save State** and **Load State** write all nine slots to a .json file and read them back, so a team you print often is one file away instead of a rebuild.
+- **Undo** and **Redo** step through recent changes.
 
-Because everything lives in your browser, keep your own copy of anything important by using **Download** to save the PNG. For a team you print often, save the layout and reload it rather than rebuilding it each time.
-
----
-
-## Working offline
-
-The entire tool is one self-contained HTML file. All twelve fonts and the QR code generator are built in, so once the page has loaded you can disconnect from the internet and everything still renders and prints exactly the same. This matters on engagements where you are working from a hotel, a client site, or anywhere you would rather not be making outbound requests.
-
-You can also save the page to your laptop (right-click, Save Page As, or just keep the HTML file) and run it with no network at all.
+Because everything lives in your browser, keep your own copy of anything important by downloading the PNG or the .json state file.
 
 ---
 
-## Privacy and security
+## 10. Work offline
 
-Nothing you do in this tool is sent anywhere. There is no server, no account, and no analytics. The design, the names, the photos you upload, and the finished badge all stay in your browser's memory and on your own disk. The tool is locked down so it cannot make outbound network connections at all. Close the tab and the working data is gone unless you saved it yourself.
+The entire tool is one self-contained HTML file. All twelve fonts and the QR generator are built in, so once the page has loaded you can disconnect from the internet and everything renders and prints exactly the same. You can also save the page to your laptop and run it with no network at all, which matters on an engagement where you would rather not make outbound requests.
 
 ---
 
-## Troubleshooting
+## 11. Privacy and security
 
-**The printed badge is the wrong size.**
-The printer scaled it. Set **Scale to 100%** and **Margins to None** in the print dialog. If it is still off, measure the print against a real CR80 card (2.125 by 3.370 inches) and adjust **Export calibration %** until it matches, then leave that number set for your printer.
+Nothing you do in this tool is sent anywhere. There is no server, no account, and no analytics, and the tool is locked down so it cannot make outbound network connections at all. The design, the names, the photos you upload, and the finished badge all stay in your browser and on your own disk. Close the tab and the working data is gone unless you saved it yourself.
 
-**The edges get cut off.**
-Your printer has a hard margin it will not print inside. Set margins to **Minimum** instead of None. The badge keeps its true size; you just get a little more white border to trim.
+---
 
-**Colors look dull or wrong.**
-Inkjet and laser printers render color differently from a screen, and matte paper mutes color more than glossy. Try glossy label paper, and if your printer driver has a "vivid" or "photo" color mode, use it.
+## 12. Troubleshooting
 
-**The photo or logo looks blurry.**
-Upload a higher-resolution image. Small images stretched to fill a space will look soft when printed.
+**The printed badge is the wrong size.** The printer scaled it. Set **Scale to 100%** and **Margins to None**. If it is still off, measure the print against a real CR80 card and adjust **Export calibration %** until it matches, then leave that number set for your printer.
 
-**Fonts or the QR code did not load.**
-They are built in, so this should not happen even offline. If something looks wrong, do a full reload of the page (Ctrl+Shift+R or Cmd+Shift+R) to clear a stale cache.
+**The edges get cut off.** Your printer has a hard margin it will not print inside. Set margins to **Minimum** instead of None. The badge keeps its true size; you just get a little more white border to trim.
 
-**I printed nine badges but they are all the same.**
-Make sure you designed each person in a **separate slot** before using Download All 9. The sheet prints whatever is in each slot; empty slots print blank.
+**Colors look dull or wrong.** Inkjet and laser printers render color differently from a screen, and matte paper mutes color more than glossy. Try glossy label paper and a "vivid" or "photo" color mode in your printer driver.
+
+**The photo or logo looks blurry.** Upload a higher-resolution image. Small images stretched to fill a space look soft when printed.
+
+**Fonts or the QR code did not load.** They are built in, so this should not happen even offline. If something looks wrong, do a full reload of the page (Ctrl+Shift+R or Cmd+Shift+R) to clear a stale cache.
+
+**I printed nine badges but they are all the same.** Make sure you designed each person in a separate slot before using Download (All 9). The sheet prints whatever is in each slot; empty slots print blank.
 
 ---
 
